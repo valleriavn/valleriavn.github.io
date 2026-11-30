@@ -1,6 +1,27 @@
 const siteData = {
   portfolio: [
     {
+      title: "Airlyft",
+      description:
+        "Aircraft booking platform with flight reservations, aircraft and user management, AI chat, notifications, and PayPal payments. Built with PHP and MySQL.",
+      image: "assets/img/airlyft.png",
+      docLink: "https://github.com/valleriavn/airlyft",
+    },
+    {
+      title: "DoTrack",
+      description:
+        "Productivity platform for managing tasks, habits, schedules, and team projects, with collaboration tools, dashboards, and admin features. Built with PHP and MySQL.",
+      image: "assets/img/dotrack.png",
+      docLink: "https://github.com/valleriavn/dotrack",
+    },
+    {
+      title: "BananaQ",
+      description:
+        "Android app that detects banana leaf diseases from photos using Kotlin, TensorFlow Lite, and MobileNetV2. Includes treatment tips, scan history, English/Filipino support, and a Supabase-synced admin dashboard.",
+      image: "assets/img/bananaq.png",
+      docLink: "https://github.com/valleriavn/BananaQ",
+    },
+    {
       title: "Apple Vision Pro Showcase",
       description:
         "Responsive website showcasing Apple Vision Pro's features with modern UI components and interactive elements.",

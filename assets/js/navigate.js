@@ -6,10 +6,8 @@ function scrollToTop() {
   if (isMobile()) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else {
-    const maincontent = document.getElementById("maincontent");
-    if (maincontent) maincontent.scrollTo(0, 0);
     const contentSection = document.querySelector(".content-section");
-    if (contentSection) contentSection.scrollTo(0, 0);
+    if (contentSection) contentSection.scrollTo({ top: 0, behavior: "auto" });
   }
 }
 
@@ -17,13 +15,8 @@ function setScrollable(enable) {
   const contentSection = document.querySelector(".content-section");
   if (!contentSection) return;
 
-  if (enable) {
-    contentSection.classList.add("scrollable");
-    contentSection.style.overflowY = "auto";
-  } else {
-    contentSection.classList.remove("scrollable");
-    contentSection.style.overflowY = "hidden";
-  }
+  contentSection.classList.add("scrollable");
+  contentSection.style.overflowY = isMobile() ? "visible" : "auto";
 }
 
 function loadPage(page) {
@@ -37,13 +30,7 @@ function loadPage(page) {
     }
   });
 
-  scrollToTop();
-
-  if (page === "projects") {
-    setScrollable(true);
-  } else {
-    setScrollable(false);
-  }
+  setScrollable(true);
 
   let content = "";
   switch (page) {
@@ -72,9 +59,6 @@ function loadPage(page) {
         <p class="section-description">Here are some of the projects I've built to apply my learning and showcase my skills in web development.</p>
         <div class="projects-grid" id="projects-container"></div>
       </div>`;
-      setTimeout(() => {
-        loadProjects();
-      }, 100);
       break;
     case "skills":
       content = `<div class="page-content skills-page" data-aos="fade-up">
@@ -111,6 +95,12 @@ function loadPage(page) {
   }
   maincontent.innerHTML = content;
 
+  scrollToTop();
+
+  if (page === "projects") {
+    loadProjects();
+  }
+
   if (typeof AOS !== "undefined") {
     setTimeout(() => {
       AOS.refresh();
@@ -125,11 +115,9 @@ function loadProjects() {
   siteData.portfolio.forEach((project, index) => {
     const projectCard = document.createElement("div");
     projectCard.className = "project-card";
-    projectCard.setAttribute("data-aos", "fade-up");
-    projectCard.setAttribute("data-aos-delay", (index * 100).toString());
     projectCard.innerHTML = `<div class="project-image">
         <img src="${project.image}" alt="${project.title}" class="img-fluid" 
-        onerror="this.src='data:image/svg+xml;charset=UTF-8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22><rect width=%22300%22 height=%22200%22 fill=%22%23f0e6d6%22/><text x=%22150%22 y=%22100%22 font-family=%22Arial%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%235a5343%22>${project.title}</text></svg>'">
+        onerror="this.src='data:image/svg+xml;charset=UTF-8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 200%22><rect width=%22300%22 height=%22200%22 fill=%22%23F2E8DA%22/><text x=%22150%22 y=%22100%22 font-family=%22Arial%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%233B2418%22>${project.title}</text></svg>'">
       </div>
       <div class="project-content">
         <h4 class="project-title">${project.title}</h4>
@@ -142,22 +130,8 @@ function loadProjects() {
     container.appendChild(projectCard);
   });
 
-  if (typeof AOS !== "undefined") {
-    setTimeout(() => {
-      AOS.refresh();
-    }, 200);
-  }
 }
 
 window.addEventListener("resize", function () {
-  const currentPage =
-    document
-      .querySelector(".nav-link.active")
-      ?.getAttribute("href")
-      ?.replace("#", "") || "about";
-  if (currentPage === "projects") {
-    setScrollable(true);
-  } else {
-    setScrollable(false);
-  }
+  setScrollable(true);
 });
